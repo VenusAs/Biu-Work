@@ -1,0 +1,17 @@
+{
+  "name": "biu-work-eval-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "^22.22.2 || >=24.15" },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "lucide": "1.93.0",
+    "pdf-parse": "2.4.5",
+    "promptfoo": "0.128.0",
+    "yaml": "2.9.1"
+  }
+}

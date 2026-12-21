@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -eu
+cd -- "$(dirname -- "$0")"
+export PATH="$HOME/.local/bin:$PATH"
+if [ ! -d node_modules/promptfoo ]; then
+  npm ci --no-audit --no-fund
+fi
+if [ -f .env.local ]; then
+  exec node --env-file=.env.local server.mjs
+fi
+exec node server.mjs

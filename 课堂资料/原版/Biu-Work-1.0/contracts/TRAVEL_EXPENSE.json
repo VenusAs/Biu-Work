@@ -1,0 +1,169 @@
+{
+  "form_code": "TRAVEL_EXPENSE",
+  "name": "差旅报销",
+  "category": "财务类",
+  "desc": "出差结束后报销城市间交通、住宿、市内交通费用，必须关联已通过的出差申请。",
+  "fields": [
+    {
+      "key": "trip_no",
+      "label": "关联出差申请单号",
+      "type": "text",
+      "required": true,
+      "example": "TR-20261205-001"
+    },
+    {
+      "key": "description",
+      "label": "报销说明",
+      "type": "textarea",
+      "required": false,
+      "example": "上海客户拜访差旅费"
+    },
+    {
+      "key": "over_standard_approval_no",
+      "label": "超标审批单号",
+      "type": "text",
+      "required": false,
+      "help": "住宿超标时填写：带超标说明且已通过的出差申请单号（一般就是关联的出差申请）"
+    },
+    {
+      "key": "items",
+      "label": "费用明细",
+      "type": "items",
+      "required": true,
+      "help": "每笔费用一行，不要合并；住宿按发票金额填，并写晚数"
+    }
+  ],
+  "rules": [
+    {
+      "code": "R-GEN-01",
+      "kind": "拒绝",
+      "content": "必填字段不能为空；日期用 YYYY-MM-DD；金额、数量必须是正数；枚举字段只能选给定的值。",
+      "basis": "各表单对应制度"
+    },
+    {
+      "code": "R-GEN-02",
+      "kind": "拒绝",
+      "content": "单张报销单合计不得超过 50000 元，超过须拆分并走专项审批。",
+      "basis": "《费用报销管理办法》（云帆财〔2025〕21 号）"
+    },
+    {
+      "code": "R-TRV-01",
+      "kind": "拒绝",
+      "content": "差旅报销必须关联本人名下、状态为已通过的出差申请。",
+      "basis": "《费用报销管理办法》（云帆财〔2025〕21 号）"
+    },
+    {
+      "code": "R-TRV-02",
+      "kind": "拒绝",
+      "content": "住宿每晚金额不得超过标准（城市级别 × 职级段）。超标部分只有在关联的出差申请带超标说明并已通过、且每晚金额不超过说明里的单价时才能报。",
+      "basis": "《员工手册（2025版）》第三章 3.2、表 3-1；《关于调整一线城市住宿标准的通知》（云帆财〔2025〕12 号）"
+    },
+    {
+      "code": "R-TRV-03",
+      "kind": "拒绝",
+      "content": "市内交通费每人每日不超过 150 元，超出部分自理（P10 及以上不设上限）。",
+      "basis": "《员工手册（2025版）》第三章 3.3"
+    },
+    {
+      "code": "R-TRV-04",
+      "kind": "拒绝",
+      "content": "出差结束后 30 日内提交报销，逾期不予受理。",
+      "basis": "《员工手册（2025版）》第三章 3.4；《费用报销管理办法》（云帆财〔2025〕21 号）"
+    },
+    {
+      "code": "R-TRV-05",
+      "kind": "拒绝",
+      "content": "发票抬头必须是“云帆科技有限公司”，税号 91310115MA1YF2025X；抬头错一个字都不能报。",
+      "basis": "《费用报销管理办法》（云帆财〔2025〕21 号）"
+    },
+    {
+      "code": "R-TRV-06",
+      "kind": "拒绝",
+      "content": "同一出差申请只能有一张审批中或已通过的报销单。",
+      "basis": "《费用报销管理办法》（云帆财〔2025〕21 号）"
+    }
+  ],
+  "item_fields": [
+    {
+      "key": "type",
+      "label": "费用类型",
+      "type": "enum",
+      "required": true,
+      "options": [
+        "城市间交通",
+        "住宿",
+        "市内交通"
+      ]
+    },
+    {
+      "key": "date",
+      "label": "日期",
+      "type": "date",
+      "required": true,
+      "example": "2026-12-08"
+    },
+    {
+      "key": "amount",
+      "label": "金额（元）",
+      "type": "money",
+      "required": true,
+      "example": 670
+    },
+    {
+      "key": "nights",
+      "label": "晚数（住宿填）",
+      "type": "int",
+      "required": false,
+      "example": 2
+    },
+    {
+      "key": "invoice_no",
+      "label": "发票号／行程单号",
+      "type": "text",
+      "required": true,
+      "example": "25310000000012345678"
+    },
+    {
+      "key": "invoice_title",
+      "label": "发票抬头",
+      "type": "text",
+      "required": true,
+      "example": "云帆科技有限公司"
+    },
+    {
+      "key": "note",
+      "label": "备注",
+      "type": "text",
+      "required": false,
+      "example": "北京南—上海虹桥 二等座"
+    }
+  ],
+  "example": {
+    "trip_no": "TR-20261205-001",
+    "items": [
+      {
+        "type": "城市间交通",
+        "date": "2026-12-08",
+        "amount": 670,
+        "invoice_no": "E1234567890",
+        "invoice_title": "云帆科技有限公司",
+        "note": "北京南—上海虹桥"
+      },
+      {
+        "type": "住宿",
+        "date": "2026-12-08",
+        "amount": 1200,
+        "nights": 2,
+        "invoice_no": "31010000001234",
+        "invoice_title": "云帆科技有限公司"
+      },
+      {
+        "type": "市内交通",
+        "date": "2026-12-09",
+        "amount": 86,
+        "invoice_no": "DD20261209",
+        "invoice_title": "云帆科技有限公司"
+      }
+    ]
+  }
+}

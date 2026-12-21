@@ -1,0 +1,48 @@
+{
+  "request": {
+    "form_code": "TRIP",
+    "data": {
+      "destination": "深圳",
+      "start_date": "2026-12-22",
+      "end_date": "2026-12-24",
+      "purpose": "拜访客户谈续约",
+      "visit_target": "华南电子",
+      "transport_mode": "飞机",
+      "transport_budget": 3000,
+      "lodging_per_night": 600,
+      "nights": 2,
+      "local_transport_budget": 450
+    }
+  },
+  "receipt": {
+    "ok": true,
+    "message": "提交成功，已进入审批。",
+    "application_no": "TR-20261214-001",
+    "status": "审批中",
+    "title": "小林的出差申请（深圳 12-22 至 12-24）",
+    "amount": 4650.0,
+    "approval_chain": [
+      "直属主管：李娜",
+      "部门负责人：王强"
+    ],
+    "cc": [],
+    "url": "http://localhost:8001/app/TR-20261214-001",
+    "budget": [
+      {
+        "item": "城市间交通（往返）",
+        "calc": "飞机",
+        "amount": 3000.0
+      },
+      {
+        "item": "住宿",
+        "calc": "600 元／晚 × 2 晚（标准 600 元／晚）",
+        "amount": 1200.0
+      },
+      {
+        "item": "市内交通",
+        "calc": "3 天（上限 150 元／天）",
+        "amount": 450.0
+      }
+    ]
+  }
+}

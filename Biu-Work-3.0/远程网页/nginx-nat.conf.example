@@ -1,0 +1,38 @@
+# Biu-Work 3.0 only. Router forwards TCP 3094 to this interface.
+map $http_upgrade $yf3_nat_connection { default upgrade; '' close; }
+map $uri $yf3_login_addr { default ""; /__yf/login $binary_remote_addr; }
+limit_req_zone $yf3_login_addr zone=yf3_login:1m rate=6r/m;
+
+server {
+    listen 192.168.1.100:3094 ssl;
+    server_name work.example.com;
+    if ($http_host != "work.example.com:3094") { return 421; }
+    ssl_certificate /etc/nginx/ssl/work.example.com/fullchain.pem;
+    ssl_certificate_key /etc/nginx/ssl/work.example.com/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_session_tickets off;
+    server_tokens off;
+    access_log off;
+    client_max_body_size 100m;
+    limit_req zone=yf3_login burst=4 nodelay;
+    limit_req_status 429;
+
+    location / {
+        proxy_pass http://127.0.0.1:3094;
+        proxy_http_version 1.1;
+        proxy_set_header Host $http_host;
+        proxy_set_header Authorization "";
+        proxy_set_header X-Forwarded-Proto https;
+        proxy_set_header X-Forwarded-Host $http_host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_set_header Forwarded "";
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection $yf3_nat_connection;
+        proxy_connect_timeout 5s;
+        proxy_read_timeout 3600s;
+        proxy_send_timeout 3600s;
+        proxy_buffering off;
+        proxy_cache off;
+    }
+}

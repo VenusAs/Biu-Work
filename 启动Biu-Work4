@@ -1,0 +1,5 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")/Biu-Work-4.0/Biu-Work-Standard"
+if [ "${1:-}" = --check ]; then exec ./Start.command --check; fi
+exec ./Start-Web.command "$@"

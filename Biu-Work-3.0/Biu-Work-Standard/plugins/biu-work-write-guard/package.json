@@ -1,0 +1,10 @@
+{
+  "name": "dsh-biu-work-write-guard",
+  "version": "0.1.0",
+  "description": "Biu-Work：调用 OA 写操作（提交、撤回）前，由平台弹出确认框，不靠模型自觉",
+  "type": "module",
+  "main": "index.js",
+  "files": ["index.js", "office.js", "cordis.patch.yml"],
+  "engines": { "dsh": ">=0.3.0-rc.1 <0.4.0" },
+  "dsh": { "bundle": { "patch": "./cordis.patch.yml" } }
+}

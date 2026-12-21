@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f8f4"><title>午休时光 · Biu-Work</title>
+<link rel="icon" href="art/m9.svg"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="top"><div class="wrap navrow">
+<button id="brand" data-a="home"><svg width="36" height="36" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="13" fill="var(--main)"/><circle cx="25" cy="12" r="4" fill="#f9dd98"/><path d="M7 23Q13 15 19 21T33 20M9 28Q13 23 19 27T31 26" stroke="var(--on)" stroke-width="2.7" stroke-linecap="round"/></svg>午休时光</button>
+<nav><button data-a="home">首页</button><button data-a="music">音乐空间</button><button data-a="games">午间牌桌</button></nav>
+<div class="tools"><button data-a="quiet" id="quiet" title="全部静音"></button><button data-a="settings" title="主题与设置"></button><button class="workOnly" data-a="fold" title="收起午休"></button><button class="workOnly" data-a="close" title="结束并返回"></button></div>
+</div></header>
+<main class="wrap" id="main"></main>
+<div id="dock" hidden></div><div id="toast" role="status"></div>
+<dialog id="modal" aria-labelledby="dlgtitle"></dialog>
+<input id="files" type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg" multiple hidden>
+<audio id="audio" preload="none" playsinline></audio>
+<script src="rules.js"></script><script src="games.js"></script><script src="app.js"></script>
+</body></html>

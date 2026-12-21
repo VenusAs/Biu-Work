@@ -1,0 +1,21 @@
+# Biu-Work 前端：挂上Biu-Work品牌，关掉面向开发者的入口
+- insert:
+    - id: biu-work-brand
+      name: dsh-biu-work-brand
+# 官方品牌（鲸鱼 + DeepSeek Harness 字样）换成Biu-Work
+- id: ui-brand-official
+  name: '@deepseek-ai/dsh-client-ui-brand-official'
+  disabled: true
+# 回答末尾“创建插件页面”的推荐卡片、插件推荐：办公员工用不到
+- id: creation-recommendations
+  name: '@deepseek-ai/dsh-creation-recommendations'
+  disabled: true
+- id: client-ui-creation-recommendations
+  name: '@deepseek-ai/dsh-client-ui-creation-recommendations'
+  disabled: true
+- id: plugin-recommendations
+  name: '@deepseek-ai/dsh-plugin-recommendations'
+  disabled: true
+- id: client-ui-plugin-recommendations
+  name: '@deepseek-ai/dsh-client-ui-plugin-recommendations'
+  disabled: true

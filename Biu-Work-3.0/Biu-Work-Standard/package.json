@@ -1,0 +1,27 @@
+{
+  "name": "biu-work-linux",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^24.22.3 || >=26.13.1"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "check": "./Start.command --check",
+    "start": "./Start-Web.command",
+    "test:web": "node tests/isolated-web.mjs",
+    "check:read": "node tests/read-only.mjs",
+    "trace": "node tests/trace.mjs"
+  },
+  "dependencies": {
+    "@deepseek-ai/dsh": "0.3.0-rc.1",
+    "@deepseek-ai/dsh-llm": "0.3.0-rc.1",
+    "@deepseek-ai/dsh-tools": "0.3.0-rc.1",
+    "@wxg-prc-cpg/dsh-weknora": "0.1.0",
+    "@modelcontextprotocol/client": "2.2.0"
+  },
+  "devDependencies": {
+    "playwright-core": "1.65.2"
+  }
+}

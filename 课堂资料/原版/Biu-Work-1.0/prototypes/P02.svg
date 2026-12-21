@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760"><rect x="0" y="0" width="1200" height="760" rx="0" ry="0" fill="#FFFFFF" stroke="#E2EAF6" stroke-width="2"/><rect x="0" y="0" width="220" height="760" rx="0" ry="0" fill="#F5F8FC" stroke="#F5F8FC" stroke-width="0"/><path d="M220 0 V760 M220 68 H1200" fill="none" stroke="#E2EAF6" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><rect x="19" y="17" width="41" height="41" rx="12" ry="12" fill="#2058D3" stroke="#2058D3" stroke-width="0"/><polygon points="26,44 41,23 41,44" fill="white"/><polygon points="44,32 53,44 44,44" fill="#92D9FE"/><path d="M 28 48 L 51 48" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><text x="72" y="47" font-family="Noto Sans SC" font-weight="700" font-size="24" fill="#162B51">Biu-Work</text><rect x="18" y="94" width="184" height="52" rx="12" ry="12" fill="#2058D3" stroke="#2058D3" stroke-width="0"/><path d="M48 120 H66 M57 111 V129" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><text x="80" y="128" font-family="Noto Sans SC" font-weight="600" font-size="22" fill="#FFFFFF">新建任务</text><text x="26" y="204" font-family="Noto Sans SC" font-weight="400" font-size="18" fill="#51688B">最近任务</text><rect x="12" y="221" width="196" height="48" rx="10" fill="#E0EBFF"/><path d="M26 235 h19 v14 h-10 l-5 5 v-5 h-4 Z" fill="none" stroke="#51688B" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><text x="58" y="252" font-family="Noto Sans SC" font-weight="500" font-size="20" fill="#162B51">上海差旅报销</text><path d="M26 290 h19 v14 h-10 l-5 5 v-5 h-4 Z" fill="none" stroke="#51688B" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><text x="58" y="307" font-family="Noto Sans SC" font-weight="500" font-size="20" fill="#162B51">深圳出差预算</text><path d="M26 345 h19 v14 h-10 l-5 5 v-5 h-4 Z" fill="none" stroke="#51688B" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><text x="58" y="362" font-family="Noto Sans SC" font-weight="500" font-size="20" fill="#162B51">季度费用分析</text><path d="M20 663 H200" fill="none" stroke="#E2EAF6" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="46" cy="710" r="24" fill="#CCE0FF"/><text x="35" y="718" font-family="Noto Sans SC" font-weight="600" font-size="22" fill="#2058D3">林</text><text x="86" y="703" font-family="Noto Sans SC" font-weight="600" font-size="22" fill="#162B51">小林</text><text x="86" y="731" font-family="Noto Sans SC" font-weight="400" font-size="18" fill="#51688B">销售部  P6</text><rect x="1065" y="13" width="109" height="42" rx="12" ry="12" fill="#FFFFFF" stroke="#D1DEEE" stroke-width="1.5"/><path d="M1083 35 H1089 L1093 26 L1098 42 L1102 33 H1107" fill="none" stroke="#2058D3" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><text x="1118" y="41" font-family="Noto Sans SC" font-weight="500" font-size="19" fill="#162B51">轨迹</text><text x="250" y="43" font-size="23" font-weight="700" fill="#162B51">上海差旅报销</text>
+<rect x="288" y="85" width="41" height="41" rx="12" fill="#2058D3"/>
+<polygon points="295,112 310,91 310,112" fill="#FFFFFF"/>
+<polygon points="313,100 322,112 313,112" fill="#92D9FE"/>
+<path d="M297 116 L320 116" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+<text x="346" y="114" font-size="21" fill="#162B51">我找到了上周的上海出差申请。请核对这 5 笔费用和审批人。</text><rect x="288" y="144" width="846" height="315" rx="13" fill="#FFFFFF" stroke="#E2EAF6" stroke-width="1.5"/>
+<path d="M311 198 L1111 198 M311 254 L1111 254 M311 396 L1111 396" stroke="#E1E7F0" stroke-width="1.5" fill="none"/>
+<text x="312" y="179" font-size="21" font-weight="bold" fill="#162B51">差旅报销单</text>
+<text x="496" y="178" font-size="18" fill="#55677C">申请人小林　·　上海客户拜访　·　12 月 8 日至 10 日</text>
+<text x="312" y="232" font-size="18" fill="#62738A">关联出差单</text>
+<text x="422" y="232" font-size="19" font-weight="bold" fill="#2058D3">TR-20261204-002</text>
+<text x="708" y="232" font-size="18" fill="#62738A">预计审批</text>
+<text x="800" y="232" font-size="18" fill="#162B51">直属主管李娜 → 财务审核</text>
+<text x="312" y="287" font-size="19" fill="#162B51">往返高铁</text>
+<text x="312" y="331" font-size="19" fill="#162B51">酒店住宿</text>
+<text x="312" y="375" font-size="19" fill="#162B51">市内打车</text>
+<text x="509" y="287" font-size="19" fill="#51688B">去程 670 元，返程 670 元</text>
+<text x="509" y="331" font-size="19" fill="#51688B">2 晚，平均每晚 590 元</text>
+<text x="509" y="375" font-size="19" fill="#51688B">第一天 86 元，第二天 124 元</text>
+<text x="1107" y="287" font-size="20" text-anchor="end" fill="#162B51">1,340 元</text>
+<text x="1107" y="331" font-size="20" text-anchor="end" fill="#162B51">1,180 元</text>
+<text x="1107" y="375" font-size="20" text-anchor="end" fill="#162B51">210 元</text>
+<text x="312" y="435" font-size="20" font-weight="bold" fill="#162B51">报销合计</text>
+<text x="1107" y="436" font-size="27" font-weight="bold" text-anchor="end" fill="#2058D3">2,730 元</text>
+<rect x="888" y="481" width="246" height="53" rx="16" fill="#EFF5FF"/>
+<text x="1011" y="514" text-anchor="middle" font-size="20" fill="#193971">核对无误，确认提交。</text>
+<rect x="288" y="558" width="846" height="168" rx="14" fill="#F5F9FF" stroke="#AFC9F7" stroke-width="1.6"/>
+<path d="M328 579 L341 584 L341 594 Q341 603 328 611 Q315 603 315 594 L315 584 Z" fill="#2058D3"/>
+<path d="M322 594 L327 599 L335 590" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" stroke="#FFFFFF" fill="none"/>
+<text x="355" y="602" font-size="21" font-weight="bold" fill="#162D53">允许向Biu-Work OA 提交这张报销单吗？</text>
+<text x="316" y="643" font-size="18" fill="#506381">submit_application　·　允许后将创建单据，交给李娜审批。</text>
+<polyline points="319,679 325,685 319,691" stroke="#2058D3" stroke-width="2.8" fill="none"/>
+<text x="339" y="692" font-size="18" fill="#2058D3">查看完整参数</text>
+<rect x="844" y="664" width="104" height="45" rx="9" stroke="#CDD8EA" stroke-width="1.5" fill="#FFFFFF"/>
+<text x="896" y="693" text-anchor="middle" font-size="19" fill="#2A3D57">拒绝</text>
+<rect x="962" y="664" width="145" height="45" rx="9" fill="#2058D3"/>
+<text x="1034" y="693" text-anchor="middle" font-weight="bold" font-size="19" fill="#FFFFFF">允许一次</text>
+</svg>

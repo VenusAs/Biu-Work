@@ -1,0 +1,53 @@
+
+- id: llm-pi-ai
+  name: '@deepseek-ai/dsh-llm-pi-ai'
+  config:
+    providers:
+      aihubmix:
+        displayName: AIHubMix
+        apiKeyEnv: AIHUBMIX_API_KEY
+        api: openai-completions
+        baseURL: https://aihubmix.com/v1
+        reasoning: 'off'
+        compat:
+          thinkingFormat: deepseek
+        models:
+          - id: deepseek-v4.1-flash
+            reasoningEfforts:
+              'off': null
+              high: high
+- id: agent-default-model
+  name: '@deepseek-ai/dsh-agent-default-model'
+  config:
+    provider: aihubmix
+    model: deepseek-v4.1-flash
+    reasoningEffort: 'off'
+
+- id: weknora
+  name: '@wxg-prc-cpg/dsh-weknora'
+  config:
+    baseUrl: !!js process.env.YUNFAN_KB_URL
+    apiKey: !!js process.env.YUNFAN_KB_KEY
+    knowledgeBaseIds: []
+    agentId: ''
+    maxResults: 6
+    maxChunkChars: 1200
+    requestTimeoutMs: 30000
+    chatTimeoutMs: 300000
+    resourceUrls: handle
+    toolPrefix: weknora
+    tools:
+      listKnowledgeBases: true
+      search: true
+      readDocument: true
+      ask: false
+
+- insert:
+    - id: mcp-biu-work-oa
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: yunfan_oa
+        transport: streamable-http
+        url: !!js process.env.YUNFAN_OA_URL
+        headers:
+          Authorization: !!js "'Bearer ' + (process.env.YUNFAN_OA_KEY ?? '')"

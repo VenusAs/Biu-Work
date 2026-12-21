@@ -1,0 +1,14 @@
+本地模拟通过，问题卡、一次授权框、拒绝、沿用、办理记录及独立试算。
+{
+  requests: 19,
+  disabled: 19,
+  writes: 0,
+  skills: 6,
+  calls: [
+    'whoami',
+    'list_my_applications',
+    'get_form_schema',
+    'list_my_applications',
+    'get_application'
+  ]
+}

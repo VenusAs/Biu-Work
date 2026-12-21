@@ -1,0 +1,8 @@
+- insert:
+    - id: biu-work-write-guard
+      name: dsh-biu-work-write-guard
+      config:
+        # 工具名的结尾匹配即可（MCP 工具名形如 mcp__yunfan_oa__submit_application）
+        writeTools:
+          - submit_application
+          - withdraw_application

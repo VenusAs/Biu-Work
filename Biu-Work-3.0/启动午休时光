@@ -1,0 +1,3 @@
+#!/bin/bash
+cd "$(dirname "$0")/Biu-Work-Standard" || exit
+exec node relax-server.mjs

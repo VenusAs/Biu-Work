@@ -1,0 +1,616 @@
+{
+  "TRIP": {
+    "form_code": "TRIP",
+    "name": "出差申请",
+    "category": "财务类",
+    "desc": "因公出差前提交，写明目的地、日期、事由和预算；OA 按预算自动定审批链。",
+    "fields": [
+      {
+        "key": "destination",
+        "label": "目的地城市",
+        "type": "text",
+        "required": true,
+        "example": "深圳"
+      },
+      {
+        "key": "start_date",
+        "label": "出发日期",
+        "type": "date",
+        "required": true,
+        "example": "2026-12-22"
+      },
+      {
+        "key": "end_date",
+        "label": "返回日期",
+        "type": "date",
+        "required": true,
+        "example": "2026-12-24"
+      },
+      {
+        "key": "purpose",
+        "label": "出差事由",
+        "type": "textarea",
+        "required": true,
+        "example": "拜访客户华南电子，洽谈年度续约"
+      },
+      {
+        "key": "visit_target",
+        "label": "拜访对象",
+        "type": "text",
+        "required": false,
+        "example": "华南电子 采购部"
+      },
+      {
+        "key": "transport_mode",
+        "label": "城市间交通方式",
+        "type": "enum",
+        "required": true,
+        "options": [
+          "飞机",
+          "高铁",
+          "其他"
+        ],
+        "example": "飞机"
+      },
+      {
+        "key": "transport_budget",
+        "label": "城市间交通预算（往返合计，元）",
+        "type": "money",
+        "required": true,
+        "example": 3000
+      },
+      {
+        "key": "lodging_per_night",
+        "label": "住宿单价（元／晚）",
+        "type": "money",
+        "required": true,
+        "example": 600
+      },
+      {
+        "key": "nights",
+        "label": "住宿晚数",
+        "type": "int",
+        "required": false,
+        "help": "不填按 返回日期−出发日期 计算",
+        "example": 2
+      },
+      {
+        "key": "local_transport_budget",
+        "label": "市内交通预算（元）",
+        "type": "money",
+        "required": true,
+        "example": 450
+      },
+      {
+        "key": "over_standard_reason",
+        "label": "超标说明",
+        "type": "textarea",
+        "required": false,
+        "help": "住宿单价超过标准时必填：写清原因；审批通过后本单号即为超标审批单号"
+      }
+    ],
+    "rules": [
+      {
+        "code": "R-GEN-01",
+        "kind": "拒绝",
+        "content": "必填字段不能为空；日期用 YYYY-MM-DD；金额、数量必须是正数；枚举字段只能选给定的值。",
+        "basis": "各表单对应制度"
+      },
+      {
+        "code": "R-TRP-01",
+        "kind": "拒绝",
+        "content": "出发日期至少在提交日之后 1 天，不接受事后补申请。",
+        "basis": "《差旅费用标准与出差申请规定》（云帆财〔2025〕20 号）"
+      },
+      {
+        "code": "R-TRP-02",
+        "kind": "拒绝／加签",
+        "content": "住宿单价超过标准的，必须填写超标说明，审批链自动加部门负责人；不填超标说明的不予提交。",
+        "basis": "《员工手册（2025版）》第三章 3.2；《差旅费用标准与出差申请规定》（云帆财〔2025〕20 号）"
+      },
+      {
+        "code": "R-TRP-03",
+        "kind": "拒绝",
+        "content": "市内交通预算不超过每人每日 150 元 × 出差天数（P10 及以上不设上限）。",
+        "basis": "《员工手册（2025版）》第三章 3.3"
+      },
+      {
+        "code": "R-TRP-04",
+        "kind": "加签",
+        "content": "按预算合计：≤3000 元：直属主管；≤10000 元：直属主管→部门负责人；以上：直属主管→部门负责人→分管副总裁。",
+        "basis": "《差旅费用标准与出差申请规定》（云帆财〔2025〕20 号）"
+      }
+    ]
+  },
+  "TRAVEL_EXPENSE": {
+    "form_code": "TRAVEL_EXPENSE",
+    "name": "差旅报销",
+    "category": "财务类",
+    "desc": "出差结束后报销城市间交通、住宿、市内交通费用，必须关联已通过的出差申请。",
+    "fields": [
+      {
+        "key": "trip_no",
+        "label": "关联出差申请单号",
+        "type": "text",
+        "required": true,
+        "example": "TR-20261205-001"
+      },
+      {
+        "key": "description",
+        "label": "报销说明",
+        "type": "textarea",
+        "required": false,
+        "example": "上海客户拜访差旅费"
+      },
+      {
+        "key": "over_standard_approval_no",
+        "label": "超标审批单号",
+        "type": "text",
+        "required": false,
+        "help": "住宿超标时填写：带超标说明且已通过的出差申请单号（一般就是关联的出差申请）"
+      },
+      {
+        "key": "items",
+        "label": "费用明细",
+        "type": "items",
+        "required": true,
+        "help": "每笔费用一行，不要合并；住宿按发票金额填，并写晚数"
+      }
+    ],
+    "rules": [
+      {
+        "code": "R-GEN-01",
+        "kind": "拒绝",
+        "content": "必填字段不能为空；日期用 YYYY-MM-DD；金额、数量必须是正数；枚举字段只能选给定的值。",
+        "basis": "各表单对应制度"
+      },
+      {
+        "code": "R-GEN-02",
+        "kind": "拒绝",
+        "content": "单张报销单合计不得超过 50000 元，超过须拆分并走专项审批。",
+        "basis": "《费用报销管理办法》（云帆财〔2025〕21 号）"
+      },
+      {
+        "code": "R-TRV-01",
+        "kind": "拒绝",
+        "content": "差旅报销必须关联本人名下、状态为已通过的出差申请。",
+        "basis": "《费用报销管理办法》（云帆财〔2025〕21 号）"
+      },
+      {
+        "code": "R-TRV-02",
+        "kind": "拒绝",
+        "content": "住宿每晚金额不得超过标准（城市级别 × 职级段）。超标部分只有在关联的出差申请带超标说明并已通过、且每晚金额不超过说明里的单价时才能报。",
+        "basis": "《员工手册（2025版）》第三章 3.2、表 3-1；《关于调整一线城市住宿标准的通知》（云帆财〔2025〕12 号）"
+      },
+      {
+        "code": "R-TRV-03",
+        "kind": "拒绝",
+        "content": "市内交通费每人每日不超过 150 元，超出部分自理（P10 及以上不设上限）。",
+        "basis": "《员工手册（2025版）》第三章 3.3"
+      },
+      {
+        "code": "R-TRV-04",
+        "kind": "拒绝",
+        "content": "出差结束后 30 日内提交报销，逾期不予受理。",
+        "basis": "《员工手册（2025版）》第三章 3.4；《费用报销管理办法》（云帆财〔2025〕21 号）"
+      },
+      {
+        "code": "R-TRV-05",
+        "kind": "拒绝",
+        "content": "发票抬头必须是“云帆科技有限公司”，税号 91310115MA1YF2025X；抬头错一个字都不能报。",
+        "basis": "《费用报销管理办法》（云帆财〔2025〕21 号）"
+      },
+      {
+        "code": "R-TRV-06",
+        "kind": "拒绝",
+        "content": "同一出差申请只能有一张审批中或已通过的报销单。",
+        "basis": "《费用报销管理办法》（云帆财〔2025〕21 号）"
+      }
+    ],
+    "item_fields": [
+      {
+        "key": "type",
+        "label": "费用类型",
+        "type": "enum",
+        "required": true,
+        "options": [
+          "城市间交通",
+          "住宿",
+          "市内交通"
+        ]
+      },
+      {
+        "key": "date",
+        "label": "日期",
+        "type": "date",
+        "required": true,
+        "example": "2026-12-08"
+      },
+      {
+        "key": "amount",
+        "label": "金额（元）",
+        "type": "money",
+        "required": true,
+        "example": 670
+      },
+      {
+        "key": "nights",
+        "label": "晚数（住宿填）",
+        "type": "int",
+        "required": false,
+        "example": 2
+      },
+      {
+        "key": "invoice_no",
+        "label": "发票号／行程单号",
+        "type": "text",
+        "required": true,
+        "example": "25310000000012345678"
+      },
+      {
+        "key": "invoice_title",
+        "label": "发票抬头",
+        "type": "text",
+        "required": true,
+        "example": "云帆科技有限公司"
+      },
+      {
+        "key": "note",
+        "label": "备注",
+        "type": "text",
+        "required": false,
+        "example": "北京南—上海虹桥 二等座"
+      }
+    ],
+    "example": {
+      "trip_no": "TR-20261205-001",
+      "items": [
+        {
+          "type": "城市间交通",
+          "date": "2026-12-08",
+          "amount": 670,
+          "invoice_no": "E1234567890",
+          "invoice_title": "云帆科技有限公司",
+          "note": "北京南—上海虹桥"
+        },
+        {
+          "type": "住宿",
+          "date": "2026-12-08",
+          "amount": 1200,
+          "nights": 2,
+          "invoice_no": "31010000001234",
+          "invoice_title": "云帆科技有限公司"
+        },
+        {
+          "type": "市内交通",
+          "date": "2026-12-09",
+          "amount": 86,
+          "invoice_no": "DD20261209",
+          "invoice_title": "云帆科技有限公司"
+        }
+      ]
+    }
+  },
+  "LEAVE": {
+    "form_code": "LEAVE",
+    "name": "请假调休",
+    "category": "人事类",
+    "desc": "年假、病假、事假、调休统一在这里申请。",
+    "fields": [
+      {
+        "key": "leave_type",
+        "label": "假期类型",
+        "type": "enum",
+        "required": true,
+        "options": [
+          "年假",
+          "病假",
+          "事假",
+          "调休"
+        ],
+        "example": "年假"
+      },
+      {
+        "key": "start_date",
+        "label": "开始日期",
+        "type": "date",
+        "required": true,
+        "example": "2026-12-28"
+      },
+      {
+        "key": "end_date",
+        "label": "结束日期",
+        "type": "date",
+        "required": true,
+        "example": "2026-12-29"
+      },
+      {
+        "key": "days",
+        "label": "请假天数",
+        "type": "number",
+        "required": true,
+        "help": "最小单位半天（0.5）",
+        "example": 2
+      },
+      {
+        "key": "reason",
+        "label": "请假事由",
+        "type": "textarea",
+        "required": true,
+        "example": "家中有事"
+      },
+      {
+        "key": "medical_cert",
+        "label": "医院证明（附件名）",
+        "type": "text",
+        "required": false,
+        "help": "病假 2 天及以上必填"
+      }
+    ],
+    "rules": [
+      {
+        "code": "R-GEN-01",
+        "kind": "拒绝",
+        "content": "必填字段不能为空；日期用 YYYY-MM-DD；金额、数量必须是正数；枚举字段只能选给定的值。",
+        "basis": "各表单对应制度"
+      },
+      {
+        "code": "R-LEV-01",
+        "kind": "拒绝",
+        "content": "年假至少提前 3 个工作日申请。",
+        "basis": "《请假与调休管理办法》（云帆人〔2025〕5 号）"
+      },
+      {
+        "code": "R-LEV-02",
+        "kind": "拒绝",
+        "content": "事假至少提前 1 个工作日申请。",
+        "basis": "《请假与调休管理办法》（云帆人〔2025〕5 号）"
+      },
+      {
+        "code": "R-LEV-03",
+        "kind": "拒绝",
+        "content": "年假、调休天数不得超过个人当前余额（以 OA 显示为准）。",
+        "basis": "《请假与调休管理办法》（云帆人〔2025〕5 号）"
+      },
+      {
+        "code": "R-LEV-04",
+        "kind": "拒绝",
+        "content": "病假 2 天及以上须上传二级及以上医院证明。",
+        "basis": "《请假与调休管理办法》（云帆人〔2025〕5 号）"
+      }
+    ]
+  },
+  "SEAL": {
+    "form_code": "SEAL",
+    "name": "合同用印",
+    "category": "法务类",
+    "desc": "合同和对外文件盖章前申请；合同必须先过法务审核。",
+    "fields": [
+      {
+        "key": "doc_name",
+        "label": "文件名称",
+        "type": "text",
+        "required": true,
+        "example": "华南电子 2027 年度服务合同"
+      },
+      {
+        "key": "doc_type",
+        "label": "文件类型",
+        "type": "enum",
+        "required": true,
+        "options": [
+          "合同",
+          "非合同文件"
+        ],
+        "example": "合同"
+      },
+      {
+        "key": "counterparty",
+        "label": "对方单位",
+        "type": "text",
+        "required": true,
+        "example": "华南电子有限公司"
+      },
+      {
+        "key": "contract_amount",
+        "label": "合同金额（元）",
+        "type": "money",
+        "required": false,
+        "help": "合同类必填",
+        "example": 480000
+      },
+      {
+        "key": "seal_type",
+        "label": "印章类型",
+        "type": "enum",
+        "required": true,
+        "options": [
+          "合同专用章",
+          "公章",
+          "财务专用章"
+        ],
+        "example": "合同专用章"
+      },
+      {
+        "key": "legal_review_no",
+        "label": "法务审核编号",
+        "type": "text",
+        "required": false,
+        "help": "合同类必填，以 LGL- 开头",
+        "example": "LGL-2026-0137"
+      },
+      {
+        "key": "copies",
+        "label": "份数",
+        "type": "int",
+        "required": true,
+        "example": 2
+      }
+    ],
+    "rules": [
+      {
+        "code": "R-GEN-01",
+        "kind": "拒绝",
+        "content": "必填字段不能为空；日期用 YYYY-MM-DD；金额、数量必须是正数；枚举字段只能选给定的值。",
+        "basis": "各表单对应制度"
+      },
+      {
+        "code": "R-SEL-01",
+        "kind": "拒绝",
+        "content": "合同类文件必须填写法务审核编号（以 LGL- 开头），没有不得用印。",
+        "basis": "《合同用印管理办法》（云帆法〔2025〕2 号）"
+      },
+      {
+        "code": "R-SEL-02",
+        "kind": "拒绝",
+        "content": "合同类文件只能使用合同专用章，不得使用公章。",
+        "basis": "《合同用印管理办法》（云帆法〔2025〕2 号）"
+      },
+      {
+        "code": "R-SEL-03",
+        "kind": "加签",
+        "content": "直属主管 → 法务审核；合同金额 ≥ 1000000 元加申请人所在部门的分管副总裁。",
+        "basis": "《合同用印管理办法》（云帆法〔2025〕2 号）"
+      }
+    ]
+  },
+  "DISCOUNT": {
+    "form_code": "DISCOUNT",
+    "name": "报价折扣审批",
+    "category": "业务类",
+    "desc": "对客户报价低于标准价时申请，按折扣分档审批。",
+    "fields": [
+      {
+        "key": "customer_name",
+        "label": "客户名称",
+        "type": "text",
+        "required": true,
+        "example": "华南电子有限公司"
+      },
+      {
+        "key": "product",
+        "label": "产品／方案",
+        "type": "text",
+        "required": true,
+        "example": "云帆协同办公旗舰版 200 席"
+      },
+      {
+        "key": "list_price",
+        "label": "标准报价（元）",
+        "type": "money",
+        "required": true,
+        "example": 500000
+      },
+      {
+        "key": "discount",
+        "label": "申请折扣（几折，如 8.5）",
+        "type": "number",
+        "required": true,
+        "example": 8.5
+      },
+      {
+        "key": "reason",
+        "label": "申请理由",
+        "type": "textarea",
+        "required": true,
+        "example": "老客户续约，竞品报价更低"
+      }
+    ],
+    "rules": [
+      {
+        "code": "R-GEN-01",
+        "kind": "拒绝",
+        "content": "必填字段不能为空；日期用 YYYY-MM-DD；金额、数量必须是正数；枚举字段只能选给定的值。",
+        "basis": "各表单对应制度"
+      },
+      {
+        "code": "R-DSC-01",
+        "kind": "拒绝",
+        "content": "折扣低于 7.0 折一律不批。",
+        "basis": "《报价与折扣审批规定》（云帆销〔2025〕4 号）"
+      },
+      {
+        "code": "R-DSC-02",
+        "kind": "加签",
+        "content": "≥9.0 折：直属主管；8.0–9.0 折：加销售总监；7.0–8.0 折：再加分管副总裁。",
+        "basis": "《报价与折扣审批规定》（云帆销〔2025〕4 号）"
+      }
+    ]
+  },
+  "COUPON": {
+    "form_code": "COUPON",
+    "name": "优惠券发放",
+    "category": "业务类",
+    "desc": "营销活动发放优惠券前申请，控制面额、有效期和总额。",
+    "fields": [
+      {
+        "key": "campaign_name",
+        "label": "活动名称",
+        "type": "text",
+        "required": true,
+        "example": "双旦续费回馈"
+      },
+      {
+        "key": "face_value",
+        "label": "单张面额（元）",
+        "type": "money",
+        "required": true,
+        "example": 50
+      },
+      {
+        "key": "quantity",
+        "label": "发放数量（张）",
+        "type": "int",
+        "required": true,
+        "example": 300
+      },
+      {
+        "key": "threshold",
+        "label": "使用门槛（满多少元可用）",
+        "type": "money",
+        "required": false,
+        "example": 500
+      },
+      {
+        "key": "valid_days",
+        "label": "有效期（天）",
+        "type": "int",
+        "required": true,
+        "example": 30
+      },
+      {
+        "key": "channel",
+        "label": "发放渠道",
+        "type": "text",
+        "required": false,
+        "example": "老客户短信"
+      }
+    ],
+    "rules": [
+      {
+        "code": "R-GEN-01",
+        "kind": "拒绝",
+        "content": "必填字段不能为空；日期用 YYYY-MM-DD；金额、数量必须是正数；枚举字段只能选给定的值。",
+        "basis": "各表单对应制度"
+      },
+      {
+        "code": "R-CPN-01",
+        "kind": "拒绝",
+        "content": "单张优惠券面额不得超过 100 元。",
+        "basis": "《优惠券发放管理规定》（云帆运〔2025〕6 号）"
+      },
+      {
+        "code": "R-CPN-02",
+        "kind": "拒绝",
+        "content": "优惠券有效期不得超过 30 天。",
+        "basis": "《优惠券发放管理规定》（云帆运〔2025〕6 号）"
+      },
+      {
+        "code": "R-CPN-03",
+        "kind": "加签",
+        "content": "发放总额（面额 × 数量）超过 20000 元的，加运营总监审批。",
+        "basis": "《优惠券发放管理规定》（云帆运〔2025〕6 号）"
+      }
+    ]
+  }
+}

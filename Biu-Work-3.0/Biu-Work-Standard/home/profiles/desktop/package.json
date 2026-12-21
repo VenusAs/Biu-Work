@@ -1,0 +1,21 @@
+{
+  "name": "dsh-profile-desktop",
+  "private": true,
+  "dependencies": {
+    "@wxg-prc-cpg/dsh-weknora": "0.1.0",
+    "dsh-biu-work-brand": "link:../../../plugins/biu-work-brand",
+    "dsh-biu-work-write-guard": "link:../../../plugins/biu-work-write-guard"
+  },
+  "dsh": {
+    "profile": {
+      "bundles": [
+        "@deepseek-ai/dsh-base",
+        "@deepseek-ai/dsh-web-app",
+        "@deepseek-ai/dsh-desktop-host",
+        "dsh-biu-work-write-guard",
+        "@wxg-prc-cpg/dsh-weknora",
+        "dsh-biu-work-brand"
+      ]
+    }
+  }
+}

@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -eu
+umask 077
+cd -- "$(dirname -- "$0")"
+if ! test -x ./node_modules/.bin/dsh; then
+  echo '请先在项目目录运行 npm ci --ignore-scripts'
+  exit 1
+fi
+exec node src/start.mjs "$@"

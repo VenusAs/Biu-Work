@@ -1,0 +1,60 @@
+#!/bin/bash
+set -eu
+umask 077
+cd "$(dirname "$0")/远程网页"
+unit=biu-work4-web.service
+unitDir="${XDG_CONFIG_HOME:-$HOME/.config}/systemd/user"
+unitPath="$unitDir/$unit"
+if [[ -x "$HOME/.local/bin/node" ]]; then
+    export PATH="$HOME/.local/bin:$PATH"
+fi
+case "${1:-}" in
+ 安装服务)
+    node manage.mjs 初始化
+    systemctl --user show-environment >/dev/null
+    nodeDir=$(dirname "$(command -v node)")
+    if [[ "$nodeDir" != /* || "$nodeDir" == *[\"%\\:]* || "$PWD" == *[%\\]* ]]; then
+        echo '安装路径不适用于此服务，请使用普通绝对路径。' >&2
+        exit 1
+    fi
+    if [[ -e "$unitPath" ]] && ! grep -qxF '# Biu-Work 4.0 private web' "$unitPath"; then
+        echo '检测到已有自定义服务文件，未覆盖。' >&2
+        exit 1
+    fi
+    mkdir -p "$unitDir"
+    staging=$(mktemp -d "$unitDir/.biu-work-XXXXXXXX")
+    trap 'if [[ -f "$staging/$unit" ]]; then unlink "$staging/$unit"; fi; rmdir "$staging"' EXIT
+    printf '%s\n' '# Biu-Work 4.0 private web' \
+        '[Unit]' 'Description=Biu-Work 4.0 private web' \
+        'StartLimitBurst=3' 'StartLimitIntervalSec=120' \
+        '' '[Service]' 'Type=simple' "WorkingDirectory=$PWD" \
+        "Environment=\"PATH=$nodeDir:/usr/local/bin:/usr/bin:/bin\"" \
+        'ExecStart=/usr/bin/env node start.mjs' 'UMask=0077' \
+        'Restart=on-failure' 'RestartSec=10' 'TimeoutStopSec=20' \
+        '' '[Install]' 'WantedBy=default.target' > "$staging/$unit"
+    systemd-analyze --user verify "$staging/$unit"
+    mv "$staging/$unit" "$unitPath"
+    if [[ "$(systemctl --user show "$unit" -p UnitFileState --value)" == transient ]]; then
+        systemctl --user stop "$unit"
+    fi
+    systemctl --user daemon-reload
+    systemctl --user enable "$unit"
+    systemctl --user restart "$unit"
+    echo '已安装Biu-Work 4.0 用户服务。'
+    if [[ "$(loginctl show-user "$(id -u)" -p Linger --value)" != yes ]]; then
+        echo '当前账号未开启 linger，重启后需要先登录。可用 loginctl enable-linger "$USER" 开启。'
+    fi
+    ;;
+ 取消自启) exec systemctl --user disable "$unit" ;;
+ 启动)
+    if systemctl --user is-active --quiet "$unit"; then echo '远程网页服务正在运行'; exit 0; fi
+    node manage.mjs 初始化
+    if [[ -f "$unitPath" ]]; then exec systemctl --user start "$unit"; fi
+    nodeBin=$(node -p 'process.execPath')
+    systemd-run --user --collect --unit="$unit" --working-directory="$PWD" --property=Restart=on-failure --property=RestartSec=10 --property=StartLimitBurst=3 --property=StartLimitIntervalSec=120 --property=UMask=0077 --setenv="PATH=$(dirname "$nodeBin"):$PATH" "$nodeBin" "$PWD/start.mjs"
+    ;;
+ 前台) exec node start.mjs ;;
+ 停止) exec systemctl --user stop "$unit" ;;
+ 状态) exec systemctl --user status "$unit" --no-pager ;;
+ *) exec node manage.mjs "$@" ;;
+esac

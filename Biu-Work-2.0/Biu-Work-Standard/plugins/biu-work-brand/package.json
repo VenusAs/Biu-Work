@@ -1,0 +1,14 @@
+{
+  "name": "dsh-biu-work-brand",
+  "version": "0.1.0",
+  "description": "Biu-Work 前端：公司品牌、首页、场景入口和界面风格（替换 DeepSeek Harness 默认品牌）",
+  "type": "module",
+  "main": "./index.js",
+  "exports": { ".": "./index.js", "./client": "./client.js", "./package.json": "./package.json" },
+  "files": ["index.js", "client.js", "cordis.patch.yml"],
+  "engines": { "dsh": ">=0.3.0-rc.1 <0.4.0" },
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": { "inject": ["@deepseek-ai/dsh-client-ui-renderer", "@deepseek-ai/dsh-client-ui-layout"], "platform": "web" }
+  }
+}

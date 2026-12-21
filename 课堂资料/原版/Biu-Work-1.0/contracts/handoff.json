@@ -1,0 +1,47 @@
+{
+  "request": {
+    "task_id": "expense-001",
+    "role": "approval",
+    "intent": "draft_expense",
+    "employee": {
+      "employee_id": "YF1001",
+      "level": "P6",
+      "base": "北京"
+    },
+    "draft_version": 1,
+    "known": {
+      "destination": "上海",
+      "nights": 2,
+      "lodging_total": 1180
+    },
+    "sources": [
+      {
+        "field": "lodging_total",
+        "origin": "user"
+      },
+      {
+        "field": "policy",
+        "origin": "policy",
+        "ref": "云帆财〔2025〕20 号 第四条"
+      }
+    ],
+    "confirmation": null
+  },
+  "response": {
+    "task_id": "expense-001",
+    "draft_version": 1,
+    "state": "needs_input",
+    "missing": [
+      "items[0].invoice_no",
+      "items[0].invoice_title",
+      "items[0].date"
+    ],
+    "summary": "请提供酒店发票号、抬头和日期，并确认是否还有其他费用。",
+    "write_attempted": false,
+    "draft": null,
+    "receipt": null,
+    "result": null,
+    "violations": [],
+    "error": null
+  }
+}

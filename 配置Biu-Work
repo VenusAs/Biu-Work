@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set +x
+set -eu
+umask 077
+cd -- "$(dirname -- "$0")"
+if ! test -t 0; then echo '请在本人电脑的交互式终端运行，勿将 Key 发到聊天框。'; exit 1; fi
+echo '只用课堂模拟账号。OA 与知识库使用老师指定的 HTTP 测试地址。'
+IFS= read -r -s -p '粘贴本人 OA Key，按回车（输入不显示） ' YF_KEY
+printf '\n'
+if printf '%s' "$YF_KEY" | node src/enroll.mjs; then exit 0; else status=$?; fi
+if test "$status" != 42; then exit "$status"; fi
+echo '统一发放未开放，请使用老师另发的两项课堂 Key。'
+IFS= read -r -s -p 'AIHubMix Key ' MODEL_KEY
+printf '\n'
+IFS= read -r -s -p 'WeKnora Key ' KB_KEY
+printf '\n'
+printf '%s\n%s\n%s' "$YF_KEY" "$MODEL_KEY" "$KB_KEY" | node src/enroll.mjs --manual

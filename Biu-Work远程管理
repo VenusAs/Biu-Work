@@ -1,0 +1,4 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")/Biu-Work-4.0"
+exec ./Biu-Work远程管理 "$@"

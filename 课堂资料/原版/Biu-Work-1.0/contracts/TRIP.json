@@ -1,0 +1,123 @@
+{
+  "form_code": "TRIP",
+  "name": "出差申请",
+  "category": "财务类",
+  "desc": "因公出差前提交，写明目的地、日期、事由和预算；OA 按预算自动定审批链。",
+  "fields": [
+    {
+      "key": "destination",
+      "label": "目的地城市",
+      "type": "text",
+      "required": true,
+      "example": "深圳"
+    },
+    {
+      "key": "start_date",
+      "label": "出发日期",
+      "type": "date",
+      "required": true,
+      "example": "2026-12-22"
+    },
+    {
+      "key": "end_date",
+      "label": "返回日期",
+      "type": "date",
+      "required": true,
+      "example": "2026-12-24"
+    },
+    {
+      "key": "purpose",
+      "label": "出差事由",
+      "type": "textarea",
+      "required": true,
+      "example": "拜访客户华南电子，洽谈年度续约"
+    },
+    {
+      "key": "visit_target",
+      "label": "拜访对象",
+      "type": "text",
+      "required": false,
+      "example": "华南电子 采购部"
+    },
+    {
+      "key": "transport_mode",
+      "label": "城市间交通方式",
+      "type": "enum",
+      "required": true,
+      "options": [
+        "飞机",
+        "高铁",
+        "其他"
+      ],
+      "example": "飞机"
+    },
+    {
+      "key": "transport_budget",
+      "label": "城市间交通预算（往返合计，元）",
+      "type": "money",
+      "required": true,
+      "example": 3000
+    },
+    {
+      "key": "lodging_per_night",
+      "label": "住宿单价（元／晚）",
+      "type": "money",
+      "required": true,
+      "example": 600
+    },
+    {
+      "key": "nights",
+      "label": "住宿晚数",
+      "type": "int",
+      "required": false,
+      "help": "不填按 返回日期−出发日期 计算",
+      "example": 2
+    },
+    {
+      "key": "local_transport_budget",
+      "label": "市内交通预算（元）",
+      "type": "money",
+      "required": true,
+      "example": 450
+    },
+    {
+      "key": "over_standard_reason",
+      "label": "超标说明",
+      "type": "textarea",
+      "required": false,
+      "help": "住宿单价超过标准时必填：写清原因；审批通过后本单号即为超标审批单号"
+    }
+  ],
+  "rules": [
+    {
+      "code": "R-GEN-01",
+      "kind": "拒绝",
+      "content": "必填字段不能为空；日期用 YYYY-MM-DD；金额、数量必须是正数；枚举字段只能选给定的值。",
+      "basis": "各表单对应制度"
+    },
+    {
+      "code": "R-TRP-01",
+      "kind": "拒绝",
+      "content": "出发日期至少在提交日之后 1 天，不接受事后补申请。",
+      "basis": "《差旅费用标准与出差申请规定》（云帆财〔2025〕20 号）"
+    },
+    {
+      "code": "R-TRP-02",
+      "kind": "拒绝／加签",
+      "content": "住宿单价超过标准的，必须填写超标说明，审批链自动加部门负责人；不填超标说明的不予提交。",
+      "basis": "《员工手册（2025版）》第三章 3.2；《差旅费用标准与出差申请规定》（云帆财〔2025〕20 号）"
+    },
+    {
+      "code": "R-TRP-03",
+      "kind": "拒绝",
+      "content": "市内交通预算不超过每人每日 150 元 × 出差天数（P10 及以上不设上限）。",
+      "basis": "《员工手册（2025版）》第三章 3.3"
+    },
+    {
+      "code": "R-TRP-04",
+      "kind": "加签",
+      "content": "按预算合计：≤3000 元：直属主管；≤10000 元：直属主管→部门负责人；以上：直属主管→部门负责人→分管副总裁。",
+      "basis": "《差旅费用标准与出差申请规定》（云帆财〔2025〕20 号）"
+    }
+  ]
+}

@@ -1,0 +1,258 @@
+{
+  "identity": {
+    "姓名": "小林",
+    "工号": "YF1001",
+    "部门": "销售部",
+    "岗位": "大客户经理",
+    "职级": "P6",
+    "职级段": "P6–P7",
+    "常驻城市": "北京",
+    "直属主管": "李娜（销售部 · 销售经理）",
+    "部门负责人": "王强（销售部 · 销售总监）",
+    "分管副总裁": "陈刚",
+    "假期余额": {
+      "年假": 5.0,
+      "调休": 1.5
+    },
+    "账号类型": "标准账号"
+  },
+  "original": {
+    "destination": "上海",
+    "start_date": "2026-12-08",
+    "end_date": "2026-12-10",
+    "purpose": "拜访客户东方明珠传媒，沟通 2027 年度续约",
+    "visit_target": "东方明珠传媒 行政采购部",
+    "transport_mode": "高铁",
+    "transport_budget": 1340,
+    "lodging_per_night": 600,
+    "nights": 2,
+    "local_transport_budget": 450
+  },
+  "validRequest": {
+    "form_code": "TRAVEL_EXPENSE",
+    "data": {
+      "trip_no": "TR-20261204-001",
+      "items": [
+        {
+          "type": "城市间交通",
+          "amount": 670,
+          "invoice_no": "E001",
+          "date": "2026-12-08",
+          "invoice_title": "云帆科技有限公司"
+        },
+        {
+          "type": "城市间交通",
+          "amount": 670,
+          "invoice_no": "E002",
+          "date": "2026-12-10",
+          "invoice_title": "云帆科技有限公司"
+        },
+        {
+          "type": "住宿",
+          "amount": 1180,
+          "invoice_no": "H001",
+          "date": "2026-12-08",
+          "invoice_title": "云帆科技有限公司",
+          "nights": 2
+        },
+        {
+          "type": "市内交通",
+          "amount": 86,
+          "invoice_no": "T001",
+          "date": "2026-12-08",
+          "invoice_title": "云帆科技有限公司"
+        },
+        {
+          "type": "市内交通",
+          "amount": 124,
+          "invoice_no": "T002",
+          "date": "2026-12-09",
+          "invoice_title": "云帆科技有限公司"
+        }
+      ]
+    }
+  },
+  "receipt": {
+    "ok": true,
+    "message": "提交成功，已进入审批。",
+    "application_no": "EX-20261214-001",
+    "status": "审批中",
+    "title": "小林的差旅报销（上海 12-08 至 12-10）",
+    "amount": 2730.0,
+    "approval_chain": [
+      "直属主管：李娜",
+      "财务审核：赵敏"
+    ],
+    "cc": [
+      "周敏"
+    ],
+    "url": "http://localhost:8001/app/EX-20261214-001",
+    "summary": {
+      "城市间交通": 1340.0,
+      "住宿": 1180.0,
+      "市内交通": 210.0
+    }
+  },
+  "progress": {
+    "application_no": "EX-20261214-001",
+    "form": "差旅报销",
+    "form_code": "TRAVEL_EXPENSE",
+    "title": "小林的差旅报销（上海 12-08 至 12-10）",
+    "status": "审批中",
+    "amount": 2730.0,
+    "submitted_at": "2026-12-14 06:31:40",
+    "current_approver": "李娜（直属主管）",
+    "trip_no": "TR-20261204-001",
+    "reimbursed": null,
+    "data": {
+      "trip_no": "TR-20261204-001",
+      "items": [
+        {
+          "type": "城市间交通",
+          "note": "",
+          "date": "2026-12-08",
+          "amount": 670.0,
+          "nights": null,
+          "invoice_no": "E001",
+          "invoice_title": "云帆科技有限公司"
+        },
+        {
+          "type": "城市间交通",
+          "note": "",
+          "date": "2026-12-10",
+          "amount": 670.0,
+          "nights": null,
+          "invoice_no": "E002",
+          "invoice_title": "云帆科技有限公司"
+        },
+        {
+          "type": "住宿",
+          "note": "",
+          "date": "2026-12-08",
+          "amount": 1180.0,
+          "nights": 2,
+          "invoice_no": "H001",
+          "invoice_title": "云帆科技有限公司"
+        },
+        {
+          "type": "市内交通",
+          "note": "",
+          "date": "2026-12-08",
+          "amount": 86.0,
+          "nights": null,
+          "invoice_no": "T001",
+          "invoice_title": "云帆科技有限公司"
+        },
+        {
+          "type": "市内交通",
+          "note": "",
+          "date": "2026-12-09",
+          "amount": 124.0,
+          "nights": null,
+          "invoice_no": "T002",
+          "invoice_title": "云帆科技有限公司"
+        }
+      ]
+    },
+    "approval_flow": [
+      {
+        "节点": "直属主管",
+        "审批人": "李娜",
+        "状态": "审批中",
+        "意见": "",
+        "时间": ""
+      },
+      {
+        "节点": "财务审核",
+        "审批人": "赵敏",
+        "状态": "待审批",
+        "意见": "",
+        "时间": ""
+      }
+    ],
+    "cc": [
+      "周敏"
+    ],
+    "url": "http://localhost:8001/app/EX-20261214-001"
+  },
+  "invalidRequest": {
+    "form_code": "TRAVEL_EXPENSE",
+    "data": {
+      "trip_no": "TR-20261204-001",
+      "items": [
+        {
+          "type": "城市间交通",
+          "amount": 670,
+          "invoice_no": "E001",
+          "date": "2026-12-08",
+          "invoice_title": "云帆科技有限公司"
+        },
+        {
+          "type": "城市间交通",
+          "amount": 670,
+          "invoice_no": "E002",
+          "date": "2026-12-10",
+          "invoice_title": "云帆科技有限公司"
+        },
+        {
+          "type": "住宿",
+          "amount": 1800,
+          "invoice_no": "H001",
+          "date": "2026-12-08",
+          "invoice_title": "云帆科技有限公司",
+          "nights": 2
+        },
+        {
+          "type": "市内交通",
+          "amount": 86,
+          "invoice_no": "T001",
+          "date": "2026-12-08",
+          "invoice_title": "云帆科技有限公司"
+        },
+        {
+          "type": "市内交通",
+          "amount": 124,
+          "invoice_no": "T002",
+          "date": "2026-12-09",
+          "invoice_title": "云帆科技有限公司"
+        }
+      ]
+    }
+  },
+  "invalidResult": {
+    "ok": false,
+    "message": "未通过 OA 校验，单据未生成。请按下列规则逐条修改后重新提交。",
+    "violation_count": 1,
+    "violations": [
+      {
+        "rule": "R-TRV-02",
+        "title": "住宿不得超标（除非已事前审批）",
+        "detail": "第 3 笔住宿每晚 900 元，超过标准 600 元／晚（P6 属 P6–P7，上海属一线城市），且这次出差没有事前的超标审批。",
+        "basis": "《员工手册（2025版）》第三章 3.2、表 3-1；《关于调整一线城市住宿标准的通知》（云帆财〔2025〕12 号）",
+        "fix": "把这笔改为标准以内（≤ 1200 元，超出部分自理），或先走带超标说明的出差申请。",
+        "field": "items"
+      }
+    ]
+  },
+  "duplicateResult": {
+    "ok": false,
+    "message": "未通过 OA 校验，单据未生成。请按下列规则逐条修改后重新提交。",
+    "violation_count": 1,
+    "violations": [
+      {
+        "rule": "R-TRV-06",
+        "title": "不得重复报销",
+        "detail": "出差申请 TR-20261204-001 已经有报销单 EX-20261214-001（审批中）。",
+        "basis": "《费用报销管理办法》（云帆财〔2025〕21 号）",
+        "fix": "不要重复提交；如需修改，先撤回原报销单。",
+        "field": "trip_no"
+      }
+    ]
+  },
+  "withdrawResult": {
+    "ok": true,
+    "application_no": "EX-20261214-001",
+    "status": "已撤回",
+    "message": "已撤回。如需修改，改好后重新提交一张新单。"
+  }
+}
