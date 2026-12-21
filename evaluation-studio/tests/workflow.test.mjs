@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { mkdtempSync, rmSync, existsSync, readFileSync } from 'node:fs'
+import { mkdtempSync, rmSync, existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { createServer } from 'node:http'
@@ -9,7 +9,7 @@ import { report, row, sample, stats, issues, snapshot, compare, redact } from '.
 
 const dir = mkdtempSync(join(tmpdir(), 'eval-studio-'))
 process.env.STUDIO_DATA = dir
-const { Library, dataset, examplePDF, templates } = await import('../lib/store.mjs')
+const { Library, dataset, examplePDF, templates, legacy } = await import('../lib/store.mjs')
 const { samplePRD, parseLocal, design, pdfText, reuse } = await import('../lib/design.mjs')
 const { Scheduler, jsonModel } = await import('../lib/engine.mjs')
 const { markdown } = await import('../lib/report.mjs')
@@ -92,8 +92,22 @@ test(
   '只读导入，原始 100 题两版及 20×3 一致',
   { skip: !existsSync(dataset) || templates.size !== 120 },
   async () => {
-    db.sync()
-    db.sync()
+    // 原始回答不随源码分发。缺少本地报告时，用题号和每次的通过标记重建测试输入。
+    const scores = JSON.parse(readFileSync(new URL('./history-scores.json', import.meta.url), 'utf8'))
+    let out = join(legacy, 'output')
+    if (!Object.keys(scores).every((name) => existsSync(join(out, name + '.json')))) {
+      out = mkdtempSync(join(dir, 'history-'))
+      for (const [name, { at, scores: byCase }] of Object.entries(scores)) {
+        const results = Object.entries(byCase).flatMap(([id, bits]) =>
+          [...bits].map((bit, repeatIndex) => ({
+            vars: { id, query: id }, testCase: {}, repeatIndex, success: bit === '1',
+          })),
+        )
+        writeFileSync(join(out, name + '.json'), JSON.stringify({ evalId: at, results: { results } }))
+      }
+    }
+    db.sync(out)
+    db.sync(out)
     assert.equal([...db.cases.values()].filter((c) => c.suite === 'yunfan').length, 120)
     assert.equal(db.warnings.length, 0)
     const a = db.get('runs', 'eval-100-v4')

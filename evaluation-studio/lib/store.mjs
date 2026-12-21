@@ -54,9 +54,9 @@ const release = {
   'eval-mock-29': ['模拟环境 · 专项验证', '对 29 道异常与模拟题进行验证。'],
 }
 
-function historicalRun(file, caseMap) {
+function historicalRun(file, caseMap, out) {
   const name = file.slice(0, -5)
-  const d = parse(join(legacy, 'output', file))
+  const d = parse(join(out, file))
   const results = d.results?.results
   if (!Array.isArray(results) || !results.length || !d.evalId) return
   const groups = new Map()
@@ -194,7 +194,7 @@ export class Library {
       return [{ run: run.id, label: run.label, at: run.at, k: run.k, count: entry.count, issue }]
     })
   }
-  sync() {
+  sync(out = join(legacy, 'output')) {
     const data = existsSync(dataset) ? parse(dataset) : null
     if (data && !this.suites.has('yunfan')) {
       const cases = data.cases.map((c) => {
@@ -258,9 +258,9 @@ export class Library {
       const flow = this.suites.get(old.suite)?.flow
       if (!flow) continue
       const copy = { ...old, flow }
-      if (old.mode === 'history' && existsSync(join(legacy, 'output', old.id + '.json'))) {
+      if (old.mode === 'history' && existsSync(join(out, old.id + '.json'))) {
         try {
-          const source = historicalRun(old.id + '.json', this.cases)
+          const source = historicalRun(old.id + '.json', this.cases, out)
           if (source?.evalId === old.evalId) {
             for (const r of copy.rows) {
               const rr = source.rows.find((v) => v.c.id === r.c.id)
@@ -278,14 +278,13 @@ export class Library {
       }
       this.save('runs', enrich(copy, flow))
     }
-    const out = join(legacy, 'output')
     if (!existsSync(out)) return
     this.warnings = []
     const imported = []
     for (const file of readdirSync(out).filter((f) => /^[\w-]+\.json$/.test(f))) {
       if (this.runs.has(file.slice(0, -5))) continue
       try {
-        const run = historicalRun(file, this.cases)
+        const run = historicalRun(file, this.cases, out)
         if (run) {
           run.flow = this.suites.get('yunfan')?.flow
           imported.push(enrich(run, run.flow))
