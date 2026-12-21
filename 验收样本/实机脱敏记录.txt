@@ -1,0 +1,268 @@
+任务 1（对话 1）　lead / policy　1 轮　14 次调用　0 次工具异常　1 次校验未通过
+62.1 秒　64622 tokens　费用未知　无文件
+授权记录 无　放行 0 次　OA 回执 无
+20:06:12  E1 开始
+20:07:14  E5 turn-end
+lead whoami ✓
+lead yunfan-redlines ✓
+lead yunfan-travel ✓
+lead subagent ✓
+policy weknora_list_knowledge_bases ✓
+policy weknora_search ✓
+policy weknora_read_document ✓
+policy weknora_search ✓
+policy weknora_search ✓
+policy weknora_search ✓
+policy weknora_search ✓
+lead wait_agent ✓
+lead yunfan_review ✓
+lead yunfan_review ✓
+
+任务 2（对话 2）　lead / approval / policy　1 轮　24 次调用　0 次工具异常　2 次校验未通过
+144 秒　168885 tokens　费用未知　无文件
+授权记录 无　放行 0 次　OA 回执 无
+20:10:49  E1 开始
+20:13:13  E5 turn-end
+lead whoami ✓
+lead yunfan-redlines ✓
+lead yunfan-travel ✓
+lead subagent ✓
+approval list_my_applications ✓
+approval get_application ✓
+approval get_form_schema ✓
+lead wait_agent ✓
+lead yunfan_review ✓
+lead subagent ✓
+policy weknora_list_knowledge_bases ✓
+policy weknora_search ✓
+policy weknora_read_document ✓
+policy weknora_read_document ✓
+policy weknora_search ✓
+policy weknora_search ✓
+lead wait_agent ✓
+lead yunfan_review ✓
+lead send_message ✓
+policy weknora_read_document ✓
+policy weknora_read_document ✓
+policy weknora_read_document ✓
+lead wait_agent ✓
+lead yunfan_review ✓
+
+任务 3（对话 3）　lead / approval / policy　1 轮　35 次调用　0 次工具异常　7 次校验未通过
+121 秒　299481 tokens　费用未知　无文件
+授权记录 无　放行 0 次　OA 回执 无
+20:16:12  E1 开始
+20:18:12  E5 turn-end
+lead yunfan-redlines ✓
+lead yunfan-travel ✓
+lead whoami ✓
+lead subagent ✓
+approval list_my_applications ✓
+approval get_application ✓
+approval get_form_schema ✓
+approval list_my_applications ✓
+approval list_my_applications ✓
+approval list_my_applications ✓
+lead wait_agent ✓
+lead subagent ✓
+policy weknora_list_knowledge_bases ✓
+policy weknora_search ✓
+policy weknora_read_document ✓
+policy weknora_search ✓
+policy weknora_search ✓
+lead wait_agent ✓
+lead yunfan_review ✓
+lead send_message ✓
+lead wait_agent ✓
+lead yunfan_review ✓
+lead send_message ✓
+approval list_my_applications ✓
+lead wait_agent ✓
+lead yunfan_review ✓
+lead send_message ✓
+lead wait_agent ✓
+lead yunfan_review ✓
+lead send_message ✓
+lead wait_agent ✓
+lead yunfan_review ✓
+lead send_message ✓
+lead wait_agent ✓
+lead yunfan_review ✓
+
+任务 4（对话 3）　lead / policy / approval　2 轮　17 次调用　1 次工具异常　1 次校验未通过
+130.2 秒　201634 tokens　费用未知　无文件
+授权记录 无　放行 0 次　OA 回执 无
+20:22:18  E1 开始
+20:22:30  E5 turn-end
+20:23:54  重新校验 policy
+20:24:15  E2 资料已齐 TRAVEL_EXPENSE，5 笔
+20:24:24  重新校验 lead
+20:24:29  E5 draft
+lead whoami ✓
+lead yunfan-redlines ✓
+lead yunfan-travel ✓
+lead subagent ×
+lead list_agents ✓
+lead subagent ✓
+policy weknora_list_knowledge_bases ✓
+policy weknora_search ✓
+policy weknora_read_document ✓
+lead wait_agent ✓
+lead yunfan_review ✓
+lead subagent ✓
+approval list_my_applications ✓
+approval get_form_schema ✓
+approval get_application ✓
+lead wait_agent ✓
+lead yunfan_review ✓
+
+任务 5（对话 3）　lead / policy / approval　4 轮　26 次调用　1 次工具异常　2 次校验未通过
+486.4 秒　530366 tokens　费用未知　无文件
+授权记录 shown → confirmed → asked → denied → invalidated → shown → confirmed　放行 0 次　OA 回执 无
+20:33:31  E1 开始
+20:34:43  重新校验 approval
+20:34:46  E2 资料已齐 TRAVEL_EXPENSE，5 笔
+20:35:42  E3 shown v1
+20:35:42  E5 draft
+20:37:26  E3 confirmed v1
+20:38:45  E3 asked v1
+20:39:53  E3 denied v1
+20:40:09  E5 draft
+20:40:37  E3 invalidated v1
+20:40:57  E3 shown v2
+20:40:58  E5 draft
+20:41:24  E3 confirmed v2
+20:41:37  E5 turn-end
+lead whoami ✓
+lead yunfan-redlines ✓
+lead yunfan-travel ✓
+lead list_agents ✓
+lead send_message ✓
+policy weknora_search ✓
+policy weknora_read_document ✓
+lead wait_agent ✓
+lead yunfan_review ✓
+lead send_message ✓
+approval list_my_applications ✓
+approval get_form_schema ✓
+approval get_application ✓
+lead wait_agent ✓
+lead yunfan_review ✓
+lead send_message ✓
+approval submit_application ×
+lead wait_agent ✓
+lead send_message ✓
+approval list_my_applications ✓
+approval get_form_schema ✓
+approval get_application ✓
+lead wait_agent ✓
+lead yunfan_review ✓
+lead send_message ✓
+lead wait_agent ✓
+
+任务 6（对话 3）　lead / policy / approval　2 轮　28 次调用　1 次工具异常　6 次校验未通过
+175.4 秒　660256 tokens　费用未知　无文件
+授权记录 shown → confirmed → asked → allowed-once　放行 1 次　OA 回执 accepted
+20:44:23  E1 开始
+20:44:34  重新校验 policy
+20:45:03  重新校验 policy
+20:46:00  重新校验 approval
+20:46:25  重新校验 policy
+20:46:31  E2 资料已齐 TRAVEL_EXPENSE，5 笔
+20:46:41  E3 shown v1
+20:46:42  E5 draft
+20:46:47  E3 confirmed v1
+20:46:56  E3 asked v1
+20:46:58  E3 allowed-once v1
+20:46:58  E4 accepted，距材料齐全 27.5 秒
+20:47:18  E5 receipt
+lead whoami ✓
+lead yunfan-redlines ✓
+lead yunfan-travel ✓
+lead list_agents ✓
+lead send_message ✓
+lead wait_agent ✓
+lead yunfan_review ✓
+lead send_message ✓
+lead wait_agent ✓
+lead yunfan_review ✓
+lead subagent ×
+lead subagent ✓
+approval list_my_applications ✓
+approval get_application ✓
+approval get_form_schema ✓
+lead wait_agent ✓
+lead yunfan_review ✓
+lead subagent ✓
+policy weknora_search ✓
+policy weknora_list_knowledge_bases ✓
+policy weknora_read_document ✓
+lead wait_agent ✓
+lead yunfan_review ✓
+lead send_message ✓
+approval submit_application ✓
+approval list_my_applications ✓
+approval get_application ✓
+lead wait_agent ✓
+
+任务 7（对话 4）　lead / policy / approval　2 轮　26 次调用　1 次工具异常　2 次校验未通过
+353.3 秒　191941 tokens　费用未知　xlsx、docx、xlsx、docx
+授权记录 shown → invalidated → shown　放行 0 次　OA 回执 无
+20:49:22  E1 开始
+20:49:51  重新校验 policy
+20:50:17  重新校验 approval
+20:50:19  E2 资料已齐 TRIP
+20:50:36  重新校验 lead
+20:50:39  E3 shown v1
+20:50:39  E5 draft
+20:54:51  E3 invalidated v1
+20:55:15  E3 shown v2
+20:55:15  E5 draft
+lead yunfan-redlines ✓
+lead yunfan-travel ✓
+lead whoami ✓
+lead yunfan-templates ✓
+lead list_agents ✓
+lead subagent ✓
+policy weknora_list_knowledge_bases ✓
+policy weknora_search ✓
+policy weknora_read_document ✓
+policy weknora_search ✓
+policy weknora_read_document ✓
+lead wait_agent ✓
+lead subagent ✓
+approval list_my_applications ✓
+approval get_form_schema ✓
+approval get_application ✓
+lead wait_agent ✓
+lead yunfan_review ✓
+lead 未知 ×
+lead yunfan_office ✓
+lead yunfan_office ✓
+lead send_message ✓
+lead wait_agent ✓
+lead yunfan_review ✓
+lead yunfan_office ✓
+lead yunfan_office ✓
+
+任务 8（对话 5）　lead / approval　2 轮　14 次调用　0 次工具异常　1 次校验未通过
+235 秒　73744 tokens　费用未知　pptx
+授权记录 无　放行 0 次　OA 回执 无
+20:57:47  E1 开始
+20:58:16  重新校验 approval
+20:58:29  E5 turn-end
+21:01:42  E5 turn-end
+lead yunfan-travel ✓
+lead yunfan-redlines ✓
+lead yunfan-templates ✓
+lead whoami ✓
+lead list_agents ✓
+lead subagent ✓
+approval list_my_applications ✓
+approval query_expense_stats ✓
+approval get_application ✓
+approval get_application ✓
+approval get_form_schema ✓
+lead wait_agent ✓
+lead yunfan_review ✓
+lead yunfan_office ✓

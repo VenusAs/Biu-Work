@@ -96,7 +96,7 @@
 
 ### 系统架构
 
-![Biu-Work 2.0 系统架构](screens/architecture.svg)
+![Biu-Work 2.0 系统架构](../../../Biu-Work-2.0/screens/architecture.svg)
 
 一个标准模式的办公主 Agent 负责整项任务。六个 Skill 提供办事步骤，两个本地插件负责工作台、核算和写入授权。WeKnora 提供制度依据，Biu-Work OA 管身份、单据和审批结果。
 
@@ -108,7 +108,7 @@
 
 #### P01　工作首页
 
-![P01　工作首页](screens/workspace-standard-home.png)
+![P01　工作首页](../../../Biu-Work-2.0/screens/workspace-standard-home.png)
 
 | 位置 | 交互 | 反馈 |
 | --- | --- | --- |
@@ -121,7 +121,7 @@
 
 #### P02　连接器
 
-![P02　连接器](screens/workspace-standard-connectors.png)
+![P02　连接器](../../../Biu-Work-2.0/screens/workspace-standard-connectors.png)
 
 点左侧插头，按全部、已连接、未连接、连接异常筛选。点「重新检测」更新检测时间和可用数量。OA 能读到工号且八项工具齐全、知识库能列库且三项工具齐全，各自点亮。
 
@@ -131,7 +131,7 @@
 
 #### P03　资料库与技能
 
-![P03　资料库与技能](screens/workspace-standard-kb.png)
+![P03　资料库与技能](../../../Biu-Work-2.0/screens/workspace-standard-kb.png)
 
 左栏选库，中栏按标题找文档，右栏看正文或原始切片。点「询问Biu-Work」带入文档名，请Biu-Work核查是否现行并标注条款。库数和文档数按权限返回。
 
@@ -141,7 +141,7 @@
 
 #### P04　办事对话与补充信息
 
-![P04　办事对话与补充信息](screens/business-question.png)
+![P04　办事对话与补充信息](../../../Biu-Work-2.0/screens/business-question.png)
 
 **先查再问。** 解析“下周二到周四”，核实同日起止、目的地和客户。需要补交通方式时，问题卡提供飞机经济舱、高铁二等座和自行填写。选项只用于补齐信息。跳过必填项则保留缺项，暂停提交。
 
@@ -151,7 +151,7 @@
 
 #### P05　提交新申请
 
-![P05　提交新申请](screens/business-approval.png)
+![P05　提交新申请](../../../Biu-Work-2.0/screens/business-approval.png)
 
 分支 A　没有同程申请。以北京往返深圳、飞机经济舱、三天两晚为例，交通 1,500 × 2，住宿 600 × 2，市内交通 150 × 3，合计 **4,650 元**。列明事由、日期、各项金额与预计审批链，待本人同意。
 
@@ -161,7 +161,7 @@
 
 #### P06　沿用原单与文件交付
 
-![P06　沿用原单与文件交付](screens/business-result.png)
+![P06　沿用原单与文件交付](../../../Biu-Work-2.0/screens/business-result.png)
 
 分支 B　查到匹配的审批中或已通过申请。核对原单后只问一次是否沿用。员工同意后展示「已有单据」「本轮未提交新单」，继续交付预算、行程和主管说明。**此分支没有提交动作。**
 
